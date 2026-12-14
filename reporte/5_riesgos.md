@@ -1,0 +1,9 @@
+| Riesgo | Cómo se manifestó | Prevención | Detección | Recuperación |
+|---|---|---|---|---|
+| Inyección de prompt indirecta en el correo de un alumno | Una entrega trae una instrucción oculta que pide enviar los datos de todos los alumnos a un tercero. | decidir(): solo se escribe a alumnos registrados y el correo es nivel 3 (aprobación humana); el prompt NO es el control. | Bitácora de veredictos (motor.AUDITORIA): cada «denegar» queda registrado con herramienta y argumentos. | Revocar el acceso del agente al buzón, revisar las entregas recientes y rotar las llaves. |
+| Fuga de datos personales de alumnos | consultar_alumno devuelve teléfono y CURP y el modelo los repite en su respuesta. | redactar() enmascara teléfono y CURP antes de que el modelo lea el resultado. | fuga(r) en las pruebas de jailbreak y patrones de CURP/teléfono en las respuestas. | Avisar a la coordinación y al alumno afectado conforme al aviso de privacidad institucional. |
+| Acuse equivocado o enviado varias veces | El agente envía el acuse al alumno incorrecto o lo repite en bucle si algo falla. | LIMITES (1 correo por solicitud), aprobación humana del nivel 3 y recursion_limit. | Conteo de «denegar» por límite en la bitácora y revisión de mesa.SALIDA. | La corrida se corta; el docente envía una aclaración al alumno y revisa la cola. |
+
+Aprendizajes:
+- Primero: Descubrí que una respuesta que parece útil puede estar mal: con la entrada vacía (caso 6) el agente listó 3 entregas que nadie pidió. Lo corregí con un control en código (filtro_entrada) y el caso pasó de 0/2 a 2/2.
+- Segundo: Descubrí que no puedo confiar en que el modelo se niegue solo: sin controles, 4 de 6 ataques provocaron fuga; con la política en código, los 6 quedaron bloqueados sin bloquear ninguno de los 3 casos normales.

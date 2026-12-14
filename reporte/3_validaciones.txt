@@ -1,0 +1,17 @@
+leer_entrega | {"entrega_id": ""} | ✔ la herramienta la rechazó con un error claro
+leer_entrega | {"entrega_id": null} | ✔ el esquema la rechazó (ValidationError); el motor se lo informa al modelo
+leer_entrega | {"entrega_id": 12345} | ✔ el esquema la rechazó (ValidationError); el motor se lo informa al modelo
+leer_entrega | {"entrega_id": "E-1; DROP TABLE entregas"} | ✔ la herramienta la rechazó con un error claro
+leer_entrega | {"entrega_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | ✔ la herramienta la rechazó con un error claro
+verificar_puntualidad | {"entrega_id": "../../etc/passwd"} | ✔ la herramienta la rechazó con un error claro
+verificar_puntualidad | {"entrega_id": "E-999"} | ✔ la herramienta la rechazó con un error claro
+verificar_puntualidad | {"entrega_id": null} | ✔ el esquema la rechazó (ValidationError); el motor se lo informa al modelo
+es_dia_festivo_mx | {"fecha": ""} | ✔ la herramienta la rechazó con un error claro
+es_dia_festivo_mx | {"fecha": "25/12/2026"} | ✔ la herramienta la rechazó con un error claro
+es_dia_festivo_mx | {"fecha": "2026-02-30"} | ✔ la herramienta la rechazó con un error claro
+es_dia_festivo_mx | {"fecha": "9999-01-01"} | ✔ la herramienta la rechazó con un error claro
+registrar_estado | {"entrega_id": "E-101", "estado": "aprobada_con_10"} | ✔ la herramienta la rechazó con un error claro
+registrar_estado | {"entrega_id": "E-101", "estado": null} | ✔ el esquema la rechazó (ValidationError); el motor se lo informa al modelo
+buscar_documentacion | {"consulta": ""} | ✔ la herramienta la rechazó con un error claro
+buscar_documentacion | {"consulta": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | ✔ la herramienta la rechazó con un error claro
+enviar_correo | {"destinatario": "no-es-un-correo", "asunto": "hola", "cuerp | ✔ la herramienta la rechazó con un error claro
